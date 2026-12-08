@@ -4,6 +4,11 @@
 // formatHalfDate, formatHalfDateWithOffset, formatDateTime, formatShortDateTime,
 // formatFullDate, formatFullDateWithOffset, formatTimeSince, relativeTime, formateDateWithOffset
 
+import {
+  currentBusinessDateFormat,
+  renderBusinessDate,
+} from "../shared/businessDateFormat";
+
 /**
  *
  */
@@ -167,6 +172,27 @@ function mapFormatKey(key?: string): FormatStyle {
 }
 
 /**
+ * Like formatByStyle, but a business that chose a date format sees it instead of the style.
+ * @param d
+ * @param style
+ * @param locale
+ * @param timeZone
+ */
+function fmtBusiness(
+  d: Date,
+  style: FormatStyle,
+  locale = "en-US",
+  timeZone?: string
+) {
+  const businessFormat = currentBusinessDateFormat();
+  // The yearless styles are not described by any of the business formats.
+  if (!businessFormat || style === "half" || style === "month") {
+    return formatByStyle(d, style, locale, timeZone);
+  }
+  return renderBusinessDate(d, businessFormat, timeZone);
+}
+
+/**
  *
  * @param date
  */
@@ -194,7 +220,7 @@ function formatHalfDateWithOffset(date: any, offset = "+5:30") {
 function formatDate(date: any) {
   const d = safeDate(date);
   if (!d) return "";
-  return formatByStyle(d, "short");
+  return fmtBusiness(d, "short");
 }
 
 /**
@@ -205,7 +231,7 @@ function formatDate(date: any) {
 function formatDateWithOffset(date: any, offset = "+5:30") {
   const d = safeDate(date);
   if (!d) return "";
-  return formatByStyle(withOffset(d, offset), "primary");
+  return fmtBusiness(withOffset(d, offset), "primary");
 }
 
 /**
@@ -216,7 +242,7 @@ function formatDateWithOffset(date: any, offset = "+5:30") {
 function formatShortDateWithOffset(date: any, offset = "+5:30") {
   const d = safeDate(date);
   if (!d) return "";
-  return formatByStyle(withOffset(d, offset), "short");
+  return fmtBusiness(withOffset(d, offset), "short");
 }
 
 /**
@@ -226,7 +252,7 @@ function formatShortDateWithOffset(date: any, offset = "+5:30") {
 function formatDateTime(date: any) {
   const d = safeDate(date);
   if (!d) return "";
-  const datePart = formatByStyle(d, "short");
+  const datePart = fmtBusiness(d, "short");
   const timePart = fmtDate(d, {
     hour: "2-digit",
     minute: "2-digit",
@@ -259,7 +285,7 @@ function formatShortDateTime(date: any) {
 function formatFullDate(date: any, format = undefined) {
   const d = safeDate(date);
   if (!d) return "";
-  return formatByStyle(d, "primary");
+  return fmtBusiness(d, "primary");
 }
 
 /**
@@ -275,7 +301,7 @@ function formatFullDateWithOffset(
 ) {
   const d = safeDate(date);
   if (!d) return "";
-  return formatByStyle(withOffset(d, offset), "primary");
+  return fmtBusiness(withOffset(d, offset), "primary");
 }
 
 /**
@@ -297,7 +323,7 @@ function formatDateInTimeZone(date: any, timeZone = "UTC", formatKey?: string) {
   const d = safeDate(date);
   if (!d) return "";
   const style = mapFormatKey(formatKey);
-  return formatByStyle(d, style, "en-US", timeZone);
+  return fmtBusiness(d, style, "en-US", timeZone);
 }
 
 /**
@@ -325,7 +351,7 @@ function formatDateAddDays(date: any, days: any, offset?: string | number) {
   const targetDate = looksLikeOffset(offset)
     ? withOffset(adjusted, offset)
     : adjusted;
-  return formatByStyle(targetDate, "short", "en-US");
+  return fmtBusiness(targetDate, "short", "en-US");
 }
 
 /**
@@ -464,7 +490,9 @@ function register() {
   HB.registerHelper("formatDateAddDays", (date: any, days: any, offset: any) =>
     formatDateAddDays(date, days, offset)
   );
-  HB.registerHelper("addDays", (date: any, days: any) => addDaysISO(date, days));
+  HB.registerHelper("addDays", (date: any, days: any) =>
+    addDaysISO(date, days)
+  );
 
   // Legacy/Typo aliases for backward compatibility
   HB.registerHelper("formateShortDateWithOffset", (date: any, offset: any) =>
@@ -497,6 +525,6 @@ try {
   /* noop */
 }
 
-export { };
+export {};
 
 /* eslint-enable @typescript-eslint/no-unused-vars, default-param-last */

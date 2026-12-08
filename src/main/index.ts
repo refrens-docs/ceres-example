@@ -12,6 +12,7 @@ import {
   waitForImages,
 } from "./commonUtils";
 import { normalizeInvoicePayload } from "./invoicePayloadContract";
+import { resolveBusinessDateFormat } from "../widgets/shared/businessDateFormat";
 
 const OUTPUT_ELEMENT_ID = "documentOutput";
 const LYDIA_MODE_PARAM = "isLydiaMode";
@@ -131,10 +132,14 @@ const renderDocument = async () => {
        * own flattener and is a no-op on a payload that is already flat; the mapper path
        * calls it internally, so it stays untouched here.
        */
+      const flatPayload = normalizeInvoicePayload(payload);
       const mappedPayload =
-        typeof mapper === "function"
-          ? mapper(payload)
-          : normalizeInvoicePayload(payload);
+        typeof mapper === "function" ? mapper(payload) : flatPayload;
+      // The owner's format comes off the flattened payload, never the mapped one: a
+      // template's mapper may nest `owner` (basic-invoice-example) or drop it entirely.
+      (window as any).ceresBusinessDateFormat = resolveBusinessDateFormat(
+        (flatPayload?.owner as Record<string, unknown> | undefined)?.dateFormat
+      );
 
       if (shouldDebugMapping) {
         console.debug("[CeresMapping]", {

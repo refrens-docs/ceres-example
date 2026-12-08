@@ -1,0 +1,107 @@
+[
+  {
+    "key": "DD_MM_YYYY_SLASH",
+    "label": "DD/MM/YYYY",
+    "example": "31/12/2026",
+    "moment": "DD/MM/YYYY",
+    "dateFns": "dd/MM/yyyy"
+  },
+  {
+    "key": "DD_MM_YYYY_DASH",
+    "label": "DD-MM-YYYY",
+    "example": "31-12-2026",
+    "moment": "DD-MM-YYYY",
+    "dateFns": "dd-MM-yyyy"
+  },
+  {
+    "key": "DD_MM_YYYY_DOT",
+    "label": "DD.MM.YYYY",
+    "example": "31.12.2026",
+    "moment": "DD.MM.YYYY",
+    "dateFns": "dd.MM.yyyy"
+  },
+  {
+    "key": "DD_MM_YYYY_SPACE",
+    "label": "DD MM YYYY",
+    "example": "31 12 2026",
+    "moment": "DD MM YYYY",
+    "dateFns": "dd MM yyyy"
+  },
+  {
+    "key": "MM_DD_YYYY_SLASH",
+    "label": "MM/DD/YYYY",
+    "example": "12/31/2026",
+    "moment": "MM/DD/YYYY",
+    "dateFns": "MM/dd/yyyy"
+  },
+  {
+    "key": "MM_DD_YYYY_DASH",
+    "label": "MM-DD-YYYY",
+    "example": "12-31-2026",
+    "moment": "MM-DD-YYYY",
+    "dateFns": "MM-dd-yyyy"
+  },
+  {
+    "key": "MM_DD_YYYY_DOT",
+    "label": "MM.DD.YYYY",
+    "example": "12.31.2026",
+    "moment": "MM.DD.YYYY",
+    "dateFns": "MM.dd.yyyy"
+  },
+  {
+    "key": "MM_DD_YYYY_SPACE",
+    "label": "MM DD YYYY",
+    "example": "12 31 2026",
+    "moment": "MM DD YYYY",
+    "dateFns": "MM dd yyyy"
+  },
+  {
+    "key": "YYYY_MM_DD_SLASH",
+    "label": "YYYY/MM/DD",
+    "example": "2026/12/31",
+    "moment": "YYYY/MM/DD",
+    "dateFns": "yyyy/MM/dd"
+  },
+  {
+    "key": "YYYY_MM_DD_DASH",
+    "label": "YYYY-MM-DD",
+    "example": "2026-12-31",
+    "moment": "YYYY-MM-DD",
+    "dateFns": "yyyy-MM-dd"
+  },
+  {
+    "key": "YYYY_MM_DD_DOT",
+    "label": "YYYY.MM.DD",
+    "example": "2026.12.31",
+    "moment": "YYYY.MM.DD",
+    "dateFns": "yyyy.MM.dd"
+  },
+  {
+    "key": "YYYY_MM_DD_SPACE",
+    "label": "YYYY MM DD",
+    "example": "2026 12 31",
+    "moment": "YYYY MM DD",
+    "dateFns": "yyyy MM dd"
+  },
+  {
+    "key": "MMM_DD_YYYY",
+    "label": "MMM DD, YYYY",
+    "example": "Dec 31, 2026",
+    "moment": "MMM DD, YYYY",
+    "dateFns": "MMM dd, yyyy"
+  },
+  {
+    "key": "MMM_DD_YY",
+    "label": "MMM DD, YY",
+    "example": "Dec 31, 26",
+    "moment": "MMM DD, YY",
+    "dateFns": "MMM dd, yy"
+  },
+  {
+    "key": "DD_MMM_YYYY",
+    "label": "DD MMM YYYY",
+    "example": "31 Dec 2026",
+    "moment": "DD MMM YYYY",
+    "dateFns": "dd MMM yyyy"
+  }
+]
